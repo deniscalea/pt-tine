@@ -1,0 +1,519 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>pt. tine</title>
+<meta name="description" content="ți-am luat flori. tehnic vorbind.">
+<meta property="og:title" content="pt. tine">
+<meta property="og:description" content="ți-am luat flori. tehnic vorbind.">
+<meta name="theme-color" content="#FBE6EC">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 28'%3E%3Cpath d='M16 27C6 19 0 14 0 8a8 8 0 0 1 16-3 8 8 0 0 1 16 3c0 6-6 11-16 19Z' fill='%23E3263B'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Inter:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap">
+<style>
+  /* Layout: o singură coloană centrată, ca o cutie de cadou pe o placă de bază cu „studs”; buchetul e eroul */
+  :root {
+    --plate: #FFD9E4;        /* placa de bază roz */
+    --plate-stud: #FFC6D6;
+    --ink: #4A1730;          /* text vișiniu închis */
+    --ink-soft: #8A4A66;
+    --accent: #E3263B;       /* roșu de cărămidă */
+    --paper: #FFFDFB;        /* felicitarea */
+    --wrap: #7C9CFF;
+    --font-display: "Syne", "Arial Black", "Segoe UI", system-ui, sans-serif;
+    --font-body: "Inter", "Segoe UI", system-ui, sans-serif;
+    --font-hand: "Instrument Serif", Georgia, "Times New Roman", serif;
+    color-scheme: light;
+  }
+  * { box-sizing: border-box; }
+  html, body { min-height: 100%; }
+  :root { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+  body { margin: 0; -webkit-font-smoothing: antialiased; }
+  [hidden] { display: none !important; }
+  body {
+    background-color: var(--plate);
+    background-image: radial-gradient(circle at 50% 50%, var(--plate-stud) 0 7px, transparent 7.5px);
+    background-size: 28px 28px;
+    color: var(--ink);
+    font-family: var(--font-display);
+    overflow-x: hidden;
+  }
+  .page {
+    max-width: 560px;
+    margin: 0 auto;
+    padding-block: 28px 40px;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    display: flex; flex-direction: column; align-items: center; gap: 14px;
+    text-align: center;
+  }
+  .chip {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--accent); color: #fff;
+    font-weight: 600; font-size: 12px; letter-spacing: .08em; text-transform: uppercase;
+    padding: 7px 14px 7px 10px; border-radius: 6px;
+    box-shadow: 0 4px 0 #A8142A;
+  }
+  .chip i { width: 10px; height: 10px; border-radius: 50%; background: #FF6B7D; box-shadow: inset -2px -2px 0 #B8172C; display: inline-block; }
+  h1 {
+    margin: 6px 0 0; font-weight: 700;
+    font-size: clamp(30px, 8vw, 46px); line-height: 1.02; letter-spacing: -.01em;
+    text-wrap: balance;
+  }
+  h1 span { color: var(--accent); }
+  .sub { margin: 0; color: var(--ink-soft); font-size: 17px; max-width: 34ch; line-height: 1.4; }
+
+  /* ---------- Buchetul ---------- */
+  .bouquet {
+    position: relative; width: min(100%, 440px); aspect-ratio: 400 / 560; max-width: 100%;
+    margin-top: 4px;
+  }
+  .bouquet svg { width: 100%; height: 100%; display: block; overflow: visible; }
+  .fl { transform-box: fill-box; transform-origin: 50% 50%; cursor: pointer; animation: drop .7s cubic-bezier(.3,1.6,.5,1) both; }
+  .fl:hover { animation: wiggle .6s ease-in-out; }
+  .fl.pop { animation: popit .45s cubic-bezier(.3,1.8,.5,1); }
+  .sway { transform-box: view-box; transform-origin: 200px 470px; animation: sway 6s ease-in-out infinite; }
+  .wrapin { transform-box: fill-box; transform-origin: 50% 100%; animation: rise .6s cubic-bezier(.3,1.4,.5,1) both; }
+  @keyframes drop { from { opacity: 0; transform: translateY(-60px) scale(.3) rotate(-30deg); } to { opacity: 1; transform: none; } }
+  @keyframes rise { from { opacity: 0; transform: scaleY(.2); } to { opacity: 1; transform: none; } }
+  @keyframes wiggle { 0%,100% { transform: rotate(0); } 25% { transform: rotate(-12deg) scale(1.08); } 60% { transform: rotate(9deg) scale(1.08); } }
+  @keyframes popit { 0% { transform: scale(1); } 40% { transform: scale(1.3) rotate(15deg); } 100% { transform: scale(1); } }
+  @keyframes sway { 0%,100% { transform: rotate(-1.4deg); } 50% { transform: rotate(1.4deg); } }
+
+  /* Felicitarea din buchet */
+  .card-btn {
+    position: absolute; left: 66%; top: 7.5%; width: 27%;
+    aspect-ratio: 5 / 4;
+    border: 0; padding: 0; cursor: pointer;
+    background: var(--paper); border-radius: 8px;
+    box-shadow: 0 3px 0 #E6CCD6, 0 10px 22px rgba(74, 23, 48, .22);
+    transform: rotate(9deg);
+    display: grid; place-items: center; align-content: center; gap: 2px;
+    font-family: var(--font-hand); color: var(--accent); font-size: clamp(15px, 4.4vw, 22px); font-weight: 700; line-height: 1;
+    animation: cardIn .7s 1.5s cubic-bezier(.3,1.6,.5,1) both, nudge 2.4s 2.4s ease-in-out infinite;
+    z-index: 2;
+  }
+  .card-btn svg { width: 34%; height: auto; overflow: visible; }
+  .card-btn::after {
+    content: ""; position: absolute; inset: -6px; border-radius: 12px;
+    border: 3px solid #fff; opacity: 0; animation: ring 2.4s 2.4s ease-out infinite;
+  }
+  .card-btn:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
+  .tag {
+    position: absolute; left: 50%; bottom: calc(100% + 10px); transform: translateX(-50%) rotate(-9deg);
+    white-space: nowrap; font-family: var(--font-display); font-size: 12px; font-weight: 600; letter-spacing: .04em;
+    background: var(--ink); color: #fff; padding: 5px 10px; border-radius: 999px;
+    pointer-events: none;
+  }
+  .tag::after { content: ""; position: absolute; left: 50%; top: 100%; margin-left: -5px; border: 5px solid transparent; border-top-color: var(--ink); }
+  @keyframes cardIn { from { opacity: 0; transform: translateY(40px) rotate(30deg) scale(.4); } to { opacity: 1; transform: rotate(9deg); } }
+  @keyframes nudge { 0%,100% { transform: rotate(9deg); } 10% { transform: rotate(3deg) translateY(-4px); } 20% { transform: rotate(13deg); } 30% { transform: rotate(9deg); } }
+  @keyframes ring { 0% { opacity: .9; transform: scale(.95); } 70%,100% { opacity: 0; transform: scale(1.25); } }
+
+  .hint { margin: 0; font-size: 14px; color: var(--ink-soft); }
+  .hint b { color: var(--ink); font-weight: 600; }
+
+  /* Inimioare care zboară */
+  .heart-fx { position: fixed; pointer-events: none; z-index: 50; font-size: 20px; animation: floatUp 1.1s ease-out forwards; }
+  @keyframes floatUp { from { opacity: 1; transform: translate(-50%, -50%) scale(.6); } to { opacity: 0; transform: translate(calc(-50% + var(--dx)), calc(-50% - 110px)) scale(1.3) rotate(var(--rot)); } }
+
+  /* ---------- Fereastra cu felicitarea ---------- */
+  .modal {
+    position: fixed; inset: 0; z-index: 40;
+    display: grid; place-items: center;
+    padding: max(16px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) max(16px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px));
+    background: rgba(74, 23, 48, .45);
+    backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+    animation: fadeIn .3s ease both;
+  }
+  .modal[hidden] { display: none; }
+  @keyframes fadeIn { from { opacity: 0; } }
+  .flip { width: min(100%, 420px); perspective: 1400px; animation: zoomIn .55s cubic-bezier(.3,1.5,.5,1) both; }
+  @keyframes zoomIn { from { transform: translate(30%, -30%) scale(.2) rotate(20deg); opacity: 0; } }
+  .flip-inner { position: relative; display: grid; transition: transform .9s cubic-bezier(.4,1.3,.5,1); transform-style: preserve-3d; }
+  .flip.open .flip-inner { transform: rotateY(180deg); }
+  .face {
+    grid-area: 1 / 1; backface-visibility: hidden; -webkit-backface-visibility: hidden;
+    border-radius: 18px; min-height: 440px;
+  }
+  .front {
+    background: var(--accent);
+    background-image: radial-gradient(circle at 50% 50%, #EE4257 0 9px, transparent 9.5px);
+    background-size: 34px 34px;
+    color: #fff; display: grid; place-items: center; align-content: center; gap: 14px;
+    box-shadow: 0 8px 0 #A8142A, 0 30px 60px rgba(0,0,0,.3);
+    border: 0; cursor: pointer; font: inherit; width: 100%;
+  }
+  .front .seal { width: 110px; height: 110px; filter: drop-shadow(0 6px 0 rgba(0,0,0,.18)); animation: beat 1.1s ease-in-out infinite; }
+  .front p { margin: 0; font-family: var(--font-hand); font-size: 40px; font-weight: 700; }
+  .front small { font-size: 13px; letter-spacing: .1em; text-transform: uppercase; opacity: .85; }
+  .back {
+    transform: rotateY(180deg);
+    background: var(--paper); color: var(--ink);
+    box-shadow: 0 8px 0 #E6CCD6, 0 30px 60px rgba(0,0,0,.3);
+    padding: 28px 26px 22px;
+    display: flex; flex-direction: column; gap: 12px; text-align: left;
+    position: relative; overflow: hidden;
+  }
+  .back::before { /* rând de studs sus, ca pe o piesă */
+    content: ""; position: absolute; left: 0; right: 0; top: 0; height: 14px;
+    background: radial-gradient(circle at 50% 100%, #FFB3C7 0 6px, transparent 6.5px) 0 0 / 26px 14px repeat-x;
+  }
+  .back .kicker { font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); margin-top: 4px; }
+  .back h2 { margin: 0; font-family: var(--font-hand); font-weight: 700; font-size: clamp(34px, 9vw, 44px); line-height: 1; color: var(--ink); text-wrap: balance; }
+  .msg { font-family: var(--font-hand); font-size: clamp(22px, 5.6vw, 26px); line-height: 1.25; min-height: 7.5em; margin: 0; color: var(--ink); }
+  .caret { display: inline-block; width: 2px; height: 1em; background: var(--accent); vertical-align: -2px; margin-left: 2px; animation: blink .8s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+  .love {
+    display: flex; align-items: center; gap: 10px;
+    font-family: var(--font-hand); font-weight: 700; font-size: clamp(30px, 8vw, 38px); color: var(--accent);
+    opacity: 0; transform: translateY(12px) scale(.9); transition: opacity .6s, transform .6s cubic-bezier(.3,1.6,.5,1);
+  }
+  .love.show { opacity: 1; transform: none; }
+  .love svg { width: 38px; height: 38px; flex: none; animation: beat 1s ease-in-out infinite; }
+  .sign { margin: 0; font-family: var(--font-hand); font-size: 22px; color: var(--ink-soft); opacity: 0; transition: opacity .6s .4s; }
+  .love.show + .sign { opacity: 1; }
+  @keyframes beat { 0%,100% { transform: scale(1); } 15% { transform: scale(1.18); } 30% { transform: scale(1); } 45% { transform: scale(1.12); } }
+  .actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: auto; padding-top: 6px; }
+  .btn {
+    font-family: var(--font-display); font-weight: 600; font-size: 15px;
+    border: 0; border-radius: 10px; padding: 11px 16px; cursor: pointer;
+    background: var(--accent); color: #fff; box-shadow: 0 4px 0 #A8142A;
+    transition: transform .1s, box-shadow .1s;
+  }
+  .btn.ghost { background: #FFE3EB; color: var(--ink); box-shadow: 0 4px 0 #F2BACB; }
+  .btn:active { transform: translateY(3px); box-shadow: 0 1px 0 #A8142A; }
+  .btn:focus-visible, .front:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+
+  /* stil modern: titluri grotesk strânse, accente în serif italic */
+  .chip { text-transform: none; letter-spacing: .02em; font-size: 13px; }
+  h1 { font-weight: 800; letter-spacing: -.035em; line-height: .98; }
+  h1 span { font-family: var(--font-hand); font-style: italic; font-weight: 400; letter-spacing: -.01em; font-size: 1.12em; }
+  .sub { font-size: 16px; }
+  .card-btn, .front p, .back h2, .love, .sign { font-style: italic; font-weight: 400; }
+  .card-btn { font-size: clamp(17px, 4.8vw, 24px); }
+  .front p { font-size: 46px; letter-spacing: -.01em; }
+  .back h2 { font-size: clamp(36px, 9.5vw, 46px); letter-spacing: -.015em; }
+  .msg { font-family: var(--font-display); font-size: clamp(17px, 4.4vw, 19px); line-height: 1.5; min-height: 6.5em; letter-spacing: -.01em; }
+  .love { font-size: clamp(34px, 9vw, 44px); }
+  .sign { font-family: var(--font-display); font-style: normal; font-size: 14px; }
+  .back .kicker, .front small, .tag { text-transform: none; letter-spacing: .02em; }
+
+  /* finisaj „profi”: fundal discret, titlu Syne, text Inter, butoane plate */
+  body {
+    font-family: var(--font-body);
+    background-color: #FBE6EC;
+    background-image: radial-gradient(circle at 50% 50%, #F6D9E2 0 4px, transparent 4.5px);
+    background-size: 22px 22px;
+  }
+  .page { padding-block: 44px 40px; gap: 16px; }
+  h1 {
+    font-family: var(--font-display); font-weight: 800;
+    font-size: clamp(34px, 9vw, 54px); letter-spacing: -.045em; line-height: .95;
+  }
+  h1 span { display: block; font-size: 1.08em; letter-spacing: -.02em; margin-top: 4px; }
+  .sub { font-family: var(--font-body); font-size: 15px; letter-spacing: -.005em; color: var(--ink-soft); }
+  .msg, .sign, .back .kicker, .front small, .hint { font-family: var(--font-body); }
+  .msg { font-size: clamp(16px, 4.2vw, 18px); line-height: 1.55; letter-spacing: -.011em; }
+  .back .kicker { font-weight: 500; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; }
+  .tag { font-family: var(--font-body); font-weight: 500; }
+  .btn {
+    font-family: var(--font-body); font-weight: 600; font-size: 14px;
+    border-radius: 999px; padding: 12px 20px; box-shadow: none;
+  }
+  .btn:hover { filter: brightness(1.06); }
+  .btn.ghost { background: transparent; box-shadow: inset 0 0 0 1.5px #EBC3D0; }
+  .btn:active { transform: scale(.97); box-shadow: none; }
+  .btn.ghost:active { box-shadow: inset 0 0 0 1.5px #EBC3D0; }
+  .back { box-shadow: 0 30px 60px rgba(74, 23, 48, .28); border-radius: 22px; }
+  .front { box-shadow: 0 30px 60px rgba(74, 23, 48, .32); border-radius: 22px; }
+  .card-btn { box-shadow: 0 10px 24px rgba(74, 23, 48, .2); border-radius: 10px; }
+  .hint { font-size: 13px; }
+
+  #confetti { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 60; }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition-duration: .01s !important; }
+  }
+</style>
+</head>
+<body>
+
+<main class="page">
+  <h1>ți-am luat flori. <span>tehnic vorbind.</span></h1>
+  <p class="sub">nu se ofilesc, nu trebuie udate, nu fac alergii. apasă pe card.</p>
+
+  <div class="bouquet">
+    <svg id="scene" viewBox="0 0 400 560" aria-hidden="true"></svg>
+    <button class="card-btn" id="openCard" aria-label="Deschide felicitarea">
+      <span class="tag">deschide</span>
+      <svg viewBox="0 0 32 28"><path d="M16 27 C 6 19 0 14 0 8 A 8 8 0 0 1 16 5 A 8 8 0 0 1 32 8 C 32 14 26 19 16 27 Z" fill="#E3263B"/><circle cx="9" cy="8" r="2.4" fill="#fff" opacity=".55"/></svg>
+      pt. tine
+    </button>
+  </div>
+
+  <p class="hint"><b>pss:</b> apasă și pe flori</p>
+</main>
+
+<div class="modal" id="modal" hidden>
+  <div class="flip" id="flip" role="dialog" aria-modal="true" aria-label="Felicitare">
+    <div class="flip-inner">
+      <button class="face front" id="front" aria-label="Întoarce felicitarea">
+        <svg class="seal" viewBox="0 0 32 28"><path d="M16 27 C 6 19 0 14 0 8 A 8 8 0 0 1 16 5 A 8 8 0 0 1 32 8 C 32 14 26 19 16 27 Z" fill="#fff"/><circle cx="16" cy="13" r="4" fill="#FFD9E4"/><circle cx="16" cy="12.4" r="4" fill="#fff" stroke="#FFC6D6" stroke-width=".8"/></svg>
+        <p>pt. bianca</p>
+        <small>atinge</small>
+      </button>
+      <div class="face back">
+        <span class="kicker">mesaj scurt</span>
+        <h2>pentru cea mai bună iubită</h2>
+        <p class="msg" id="msg" aria-live="polite"></p>
+        <div class="love" id="love">
+          <svg viewBox="0 0 32 28"><path d="M16 27 C 6 19 0 14 0 8 A 8 8 0 0 1 16 5 A 8 8 0 0 1 32 8 C 32 14 26 19 16 27 Z" fill="#E3263B"/><circle cx="9" cy="8" r="2.4" fill="#fff" opacity=".55"/></svg>
+          te iubesc, bianca.
+        </div>
+        <p class="sign">(da, eu le-am construit)</p>
+        <div class="actions">
+          <button class="btn" id="again">încă o dată</button>
+          <button class="btn ghost" id="close">înapoi la flori</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<canvas id="confetti"></canvas>
+
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- utilitare de culoare ---------- */
+  function shade(hex, amt) {
+    const n = parseInt(hex.slice(1), 16);
+    const f = v => Math.max(0, Math.min(255, Math.round(amt < 0 ? v * (1 + amt) : v + (255 - v) * amt)));
+    return '#' + ((1 << 24) | (f(n >> 16) << 16) | (f((n >> 8) & 255) << 8) | f(n & 255)).toString(16).slice(1);
+  }
+  // un „stud” cilindric văzut de sus
+  function stud(x, y, r, c) {
+    return `<circle cx="${x}" cy="${y + r * 0.22}" r="${r}" fill="${shade(c, -.35)}"/>
+            <circle cx="${x}" cy="${y}" r="${r}" fill="${c}" stroke="${shade(c, -.22)}" stroke-width=".8"/>
+            <circle cx="${x - r * .28}" cy="${y - r * .28}" r="${r * .36}" fill="#fff" opacity=".5"/>`;
+  }
+
+  /* ---------- tipuri de flori ---------- */
+  const F = {
+    rose(c) {
+      let s = '';
+      for (let i = 0; i < 5; i++) { const a = i * 72 * Math.PI / 180; s += `<circle cx="${Math.sin(a) * 15}" cy="${-Math.cos(a) * 15}" r="13.5" fill="${shade(c, -.12)}" stroke="${shade(c, -.38)}" stroke-width="1.2"/>`; }
+      for (let i = 0; i < 5; i++) { const a = (i * 72 + 36) * Math.PI / 180; s += `<circle cx="${Math.sin(a) * 8}" cy="${-Math.cos(a) * 8}" r="10" fill="${c}" stroke="${shade(c, -.3)}" stroke-width="1"/>`; }
+      return s + stud(0, -1, 7.5, shade(c, .18));
+    },
+    daisy(c) {
+      let s = '';
+      for (let i = 0; i < 8; i++) {
+        s += `<g transform="rotate(${i * 45})"><ellipse cx="0" cy="-17" rx="7.5" ry="13" fill="${c}" stroke="${shade(c, -.18)}" stroke-width="1"/>${stud(0, -21, 3.2, c)}</g>`;
+      }
+      return s + stud(0, -1, 10, '#FFC93C');
+    },
+    tulip(c) {
+      const d = shade(c, -.3);
+      return `<path d="M-17 -6 Q-19 18 0 21 Q19 18 17 -6 L11 -20 L5 -8 L0 -24 L-5 -8 L-11 -20 Z" fill="${c}" stroke="${d}" stroke-width="1.4" stroke-linejoin="round"/>
+              <path d="M0 -24 L-5 -8 Q-7 10 0 21 Q7 10 5 -8 Z" fill="${shade(c, -.12)}"/>
+              <path d="M-12 -2 Q-13 10 -6 15" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round" opacity=".5"/>
+              ${stud(0, 4, 4.5, shade(c, .2))}`;
+    },
+    sun(c) {
+      let s = '';
+      for (let i = 0; i < 12; i++) s += `<path transform="rotate(${i * 30})" d="M-7 -14 L0 -33 L7 -14 Z" fill="${i % 2 ? c : shade(c, -.1)}" stroke="${shade(c, -.3)}" stroke-width="1" stroke-linejoin="round"/>`;
+      s += `<circle r="16" fill="#7A4A21" stroke="#4E2C10" stroke-width="1.2"/>`;
+      const pts = [[0, 0], [-7, -4], [7, -4], [-7, 5], [7, 5], [0, -9], [0, 9]];
+      pts.forEach(([x, y]) => s += stud(x, y, 3.4, '#9A6230'));
+      return s;
+    },
+    plate(c) {
+      let s = '';
+      for (let i = 0; i < 5; i++) { const a = i * 72 * Math.PI / 180; const x = Math.sin(a) * 12, y = -Math.cos(a) * 12;
+        s += `<circle cx="${x}" cy="${y}" r="10" fill="${c}" stroke="${shade(c, -.3)}" stroke-width="1"/>` + stud(x, y, 4.6, c); }
+      return s + stud(0, 0, 5.5, '#FFF3B0');
+    }
+  };
+
+  const flowers = [
+    // x, y, scale, tip, culoare
+    [135, 112, .8, 'plate', '#FF8FAB'],
+    [190, 128, 1.3, 'rose', '#E3263B'],
+    [112, 178, 1.05, 'daisy', '#FFFFFF'],
+    [255, 188, 1.1, 'tulip', '#FF6FA5'],
+    [200, 205, .85, 'plate', '#3A86FF'],
+    [150, 248, 1.15, 'sun', '#FFB627'],
+    [88, 262, .95, 'tulip', '#FF4D4D'],
+    [312, 258, .9, 'daisy', '#FFD1E3'],
+    [245, 272, 1.05, 'rose', '#9B5DE5'],
+  ];
+
+  const svg = document.getElementById('scene');
+  let out = '';
+
+  // hârtia din spate
+  out += `<g class="wrapin" style="animation-delay:.05s"><path d="M62 228 L338 228 L262 520 L138 520 Z" fill="#5F7FE8"/>
+          <path d="M62 228 L95 210 L130 232 L165 208 L200 232 L235 208 L270 232 L305 210 L338 228 Z" fill="#6E8DF2"/></g>`;
+
+  out += `<g class="sway">`;
+  // tulpini + frunze
+  flowers.forEach(([x, y], i) => {
+    const bx = 185 + (i % 5) * 7, by = 470;
+    const cx = (x + bx) / 2 + (x < 200 ? -14 : 14), cy = (y + by) / 2 + 30;
+    out += `<path d="M${bx} ${by} Q${cx} ${cy} ${x} ${y + 8}" stroke="#2B8A3E" stroke-width="7" fill="none" stroke-linecap="round"/>
+            <path d="M${bx} ${by} Q${cx} ${cy} ${x} ${y + 8}" stroke="#51CF66" stroke-width="2.2" fill="none" stroke-linecap="round" opacity=".7" transform="translate(-1.5 0)"/>`;
+    if (i % 2 === 0) {
+      const lx = (bx + 2 * cx + x) / 4, ly = (by + 2 * cy + y) / 4, rot = x < 200 ? -40 : 40;
+      out += `<g transform="translate(${lx} ${ly}) rotate(${rot})"><path d="M0 0 Q16 -14 30 0 Q16 12 0 0 Z" fill="#37B24D" stroke="#2B8A3E" stroke-width="1.2"/>${stud(15, 0, 3.4, '#51CF66')}</g>`;
+    }
+  });
+  // bețișorul felicitării
+  out += `<path d="M318 120 L268 360" stroke="#C9A27E" stroke-width="4.5" stroke-linecap="round"/>
+          <path d="M318 120 L268 360" stroke="#E8CBA9" stroke-width="1.6" stroke-linecap="round" transform="translate(-1 0)"/>`;
+  // florile
+  flowers.forEach(([x, y, s, t, c], i) => {
+    out += `<g transform="translate(${x} ${y}) scale(${s * 1.22})"><g class="fl" data-c="${c}" style="animation-delay:${.35 + i * .11}s">
+              <circle r="38" fill="transparent"/>${F[t](c)}</g></g>`;
+  });
+  out += `</g>`;
+
+  // hârtia din față, două clape
+  out += `<g class="wrapin" style="animation-delay:.15s">
+    <path d="M44 292 L214 352 L192 540 L150 534 Z" fill="#8EA8FF" stroke="#6A88F0" stroke-width="1.5" stroke-linejoin="round"/>
+    <path d="M356 292 L186 352 L208 540 L250 534 Z" fill="#A9BDFF" stroke="#6A88F0" stroke-width="1.5" stroke-linejoin="round"/>
+    <path d="M60 300 L120 322" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".45"/>
+    <path d="M340 300 L290 318" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".45"/>
+  </g>`;
+  // fundița
+  out += `<g class="wrapin" style="animation-delay:1.2s">
+    <path d="M196 438 L170 500 L182 498 L188 512 L202 446 Z" fill="#C2185B"/>
+    <path d="M204 438 L232 498 L220 497 L216 512 L198 446 Z" fill="#AD1457"/>
+    <path d="M200 432 C176 404 140 414 152 436 C160 452 186 446 200 436 Z" fill="#E91E63" stroke="#AD1457" stroke-width="1.5"/>
+    <path d="M200 432 C224 404 260 414 248 436 C240 452 214 446 200 436 Z" fill="#EC407A" stroke="#AD1457" stroke-width="1.5"/>
+    <rect x="189" y="424" width="22" height="20" rx="5" fill="#F06292" stroke="#AD1457" stroke-width="1.5"/>
+    ${stud(200, 433, 4.5, '#F48FB1')}
+  </g>`;
+  svg.innerHTML = out;
+
+  /* ---------- inimioare la click pe flori ---------- */
+  function burst(x, y, n = 7) {
+    const icons = ['❤️', '💖', '💗', '✨', '🌸'];
+    for (let i = 0; i < n; i++) {
+      const h = document.createElement('span');
+      h.className = 'heart-fx';
+      h.textContent = icons[Math.floor(Math.random() * icons.length)];
+      h.style.left = x + 'px'; h.style.top = y + 'px';
+      h.style.setProperty('--dx', (Math.random() * 120 - 60) + 'px');
+      h.style.setProperty('--rot', (Math.random() * 60 - 30) + 'deg');
+      h.style.animationDelay = (i * 35) + 'ms';
+      h.style.fontSize = (14 + Math.random() * 14) + 'px';
+      document.body.appendChild(h);
+      setTimeout(() => h.remove(), 1500);
+    }
+  }
+  svg.querySelectorAll('.fl').forEach(g => {
+    g.addEventListener('click', e => {
+      g.classList.remove('pop'); void g.getBoundingClientRect(); g.classList.add('pop');
+      g.style.animationDelay = '0s';
+      burst(e.clientX, e.clientY);
+    });
+  });
+
+  /* ---------- confetti din piese ---------- */
+  const cv = document.getElementById('confetti'), ctx = cv.getContext('2d');
+  let bricks = [], raf = null;
+  const COLORS = ['#E3263B', '#FFC93C', '#3A86FF', '#37B24D', '#FF6FA5', '#9B5DE5', '#FF8C42'];
+  function resize() { const d = devicePixelRatio || 1; cv.width = innerWidth * d; cv.height = innerHeight * d; ctx.setTransform(d, 0, 0, d, 0, 0); }
+  addEventListener('resize', resize); resize();
+  function confetti(n = 120) {
+    if (reduce) return;
+    for (let i = 0; i < n; i++) {
+      const w = Math.random() < .5 ? 2 : 1;
+      bricks.push({
+        x: innerWidth / 2 + (Math.random() - .5) * 160, y: innerHeight * .45,
+        vx: (Math.random() - .5) * 14, vy: -Math.random() * 15 - 5,
+        r: Math.random() * 6, vr: (Math.random() - .5) * .3,
+        c: COLORS[i % COLORS.length], w, s: 7 + Math.random() * 4, life: 0
+      });
+    }
+    if (!raf) loop();
+  }
+  function drawBrick(b) {
+    const u = b.s, W = u * 2 * b.w, H = u * 1.3;
+    ctx.save(); ctx.translate(b.x, b.y); ctx.rotate(b.r);
+    ctx.fillStyle = b.c;
+    for (let k = 0; k < b.w * 2; k++) ctx.fillRect(-W / 2 + u * .2 + k * u, -H / 2 - u * .45, u * .6, u * .5);
+    ctx.fillRect(-W / 2, -H / 2, W, H);
+    ctx.fillStyle = 'rgba(255,255,255,.35)'; ctx.fillRect(-W / 2, -H / 2, W, H * .25);
+    ctx.fillStyle = 'rgba(0,0,0,.18)'; ctx.fillRect(-W / 2, H / 4, W, H / 4);
+    ctx.restore();
+  }
+  function loop() {
+    ctx.clearRect(0, 0, innerWidth, innerHeight);
+    bricks.forEach(b => { b.vy += .38; b.vx *= .99; b.x += b.vx; b.y += b.vy; b.r += b.vr; b.life++; drawBrick(b); });
+    bricks = bricks.filter(b => b.y < innerHeight + 40 && b.life < 400);
+    raf = bricks.length ? requestAnimationFrame(loop) : (ctx.clearRect(0, 0, innerWidth, innerHeight), null);
+  }
+
+  /* ---------- felicitarea ---------- */
+  const TEXT = 'florile adevărate țin cam o săptămână. astea țin pentru totdeauna, ' +
+               'deci practic e varianta upgrade. am zis că meriți asta. ' +
+               'și oricum, voiam doar un motiv să-ți zic ceva:';
+  const modal = document.getElementById('modal'), flip = document.getElementById('flip');
+  const msg = document.getElementById('msg'), love = document.getElementById('love');
+  let timer = null, flipT = null;
+
+  function type() {
+    clearTimeout(timer); love.classList.remove('show');
+    msg.innerHTML = '';
+    if (reduce) { msg.textContent = TEXT; done(); return; }
+    let i = 0;
+    const txt = document.createTextNode(''), caret = document.createElement('span');
+    caret.className = 'caret'; msg.append(txt, caret);
+    (function step() {
+      txt.data = TEXT.slice(0, ++i);
+      if (i < TEXT.length) {
+        const ch = TEXT[i - 1];
+        timer = setTimeout(step, ch === '.' ? 320 : ch === ',' ? 160 : 28 + Math.random() * 30);
+      } else { caret.remove(); done(); }
+    })();
+  }
+  function done() {
+    love.classList.add('show');
+    const r = love.getBoundingClientRect();
+    confetti();
+    setTimeout(() => burst(r.left + 20, r.top + r.height / 2, 10), 200);
+  }
+  function openCard() {
+    modal.hidden = false;
+    flip.classList.remove('open');
+    msg.innerHTML = ''; love.classList.remove('show');
+    document.getElementById('front').focus();
+    flipT = setTimeout(turn, 1300);
+  }
+  function turn() {
+    clearTimeout(flipT);
+    if (flip.classList.contains('open')) return;
+    flip.classList.add('open');
+    document.getElementById('again').focus({ preventScroll: true });
+    setTimeout(type, reduce ? 0 : 750);
+  }
+  function closeCard() {
+    clearTimeout(timer); clearTimeout(flipT);
+    modal.hidden = true; document.getElementById('openCard').focus();
+  }
+  document.getElementById('openCard').addEventListener('click', e => { burst(e.clientX, e.clientY, 5); openCard(); });
+  document.getElementById('front').addEventListener('click', turn);
+  document.getElementById('again').addEventListener('click', type);
+  document.getElementById('close').addEventListener('click', closeCard);
+  modal.addEventListener('click', e => { if (e.target === modal) closeCard(); });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && !modal.hidden) closeCard(); });
+})();
+</script>
+</body>
+</html>
